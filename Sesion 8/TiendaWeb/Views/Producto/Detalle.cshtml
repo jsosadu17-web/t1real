@@ -1,0 +1,14 @@
+@model TiendaWeb.Models.ProductoViewModel
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<h1>Detalle del producto</h1>
+
+<dl class="row">
+    <dt class="col-3">Id</dt>     <dd class="col-9">@Model.Id</dd>
+    <dt class="col-3">Nombre</dt> <dd class="col-9">@Model.Nombre</dd>
+    <dt class="col-3">Precio</dt> <dd class="col-9">S/ @Model.Precio.ToString("N2")</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">← Volver al catálogo</a>

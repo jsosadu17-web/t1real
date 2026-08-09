@@ -1,0 +1,11 @@
+@model TiendaWeb.Models.ProductoViewModel
+
+<tr>
+    <td>@Model.Id</td>
+    <td>@Model.Nombre</td>
+    <td class="text-end">@Model.Precio.ToString("N2")</td>
+    <td>
+        <a asp-action="Detalle" asp-route-id="@Model.Id"
+           class="btn btn-sm btn-info">Ver</a>
+    </td>
+</tr>

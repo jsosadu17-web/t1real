@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "ebnWiNdD7N66CaxTXsYtKNQ2KFe9Pz/L4kZ+cCyZ1e0=",
+  "Source": "TiendaWeb",
+  "BasePath": "_content/TiendaWeb",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "TiendaWeb\\wwwroot",
+      "Source": "TiendaWeb",
+      "ContentRoot": "D:\\CIBERTEC\\07\\DESARROLLO DE SERVICIOS WEB I\\Sesion 6\\TiendaWeb\\wwwroot\\",
+      "BasePath": "_content/TiendaWeb",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "D:\\CIBERTEC\\07\\DESARROLLO DE SERVICIOS WEB I\\Sesion 6\\TiendaWeb\\wwwroot\\css\\site.css",
+      "SourceId": "TiendaWeb",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\CIBERTEC\\07\\DESARROLLO DE SERVICIOS WEB I\\Sesion 6\\TiendaWeb\\wwwroot\\",
+      "BasePath": "_content/TiendaWeb",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    }
+  ]
+}

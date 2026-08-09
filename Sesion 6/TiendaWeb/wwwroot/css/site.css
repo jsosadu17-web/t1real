@@ -1,0 +1,5 @@
+/* Estilos propios del sitio (opcional).
+   Bootstrap se carga por CDN desde _Layout.cshtml. */
+body {
+    padding-bottom: 40px;
+}

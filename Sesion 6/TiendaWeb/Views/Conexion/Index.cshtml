@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Prueba de conexión";
+}
+
+<h1>Prueba de conexión a la base de datos</h1>
+
+@if (ViewBag.Exito == true)
+{
+    <div class="alert alert-success">
+        <h4>✅ ¡Conexión exitosa!</h4>
+        <p class="mb-0">@ViewBag.Mensaje</p>
+    </div>
+
+    @if (ViewBag.Total != null)
+    {
+        <div class="card" style="max-width: 320px;">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Productos en la base de datos</h6>
+                <p class="display-4 mb-0">@ViewBag.Total</p>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-danger">
+        <h4>❌ No se pudo conectar</h4>
+        <p class="mb-0">@ViewBag.Mensaje</p>
+    </div>
+    <p class="text-muted">
+        Revisa la cadena de conexión en <code>appsettings.json</code>
+        y que el servicio de SQL Server esté iniciado.
+    </p>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">← Volver</a>

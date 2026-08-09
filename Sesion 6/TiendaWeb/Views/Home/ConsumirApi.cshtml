@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Consumir Web API";
+}
+
+<h1>Consumo del Web API con fetch</h1>
+<p class="text-muted">Esta página llama a <code>/api/productosapi</code> con JavaScript y muestra el JSON.</p>
+
+<button id="btnCargar" class="btn btn-primary mb-3">Cargar productos</button>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr><th>Id</th><th>Nombre</th><th class="text-end">Precio</th></tr>
+    </thead>
+    <tbody id="cuerpo"></tbody>
+</table>
+
+@section Scripts {
+<script>
+    document.getElementById('btnCargar').addEventListener('click', async () => {
+        // 1) llamamos al Web API
+        const resp = await fetch('/api/productosapi');
+        // 2) convertimos la respuesta a objetos JavaScript
+        const productos = await resp.json();
+        // 3) pintamos la tabla
+        const cuerpo = document.getElementById('cuerpo');
+        cuerpo.innerHTML = '';
+        productos.forEach(p => {
+            cuerpo.innerHTML += `<tr>
+                <td>${p.id}</td>
+                <td>${p.nombre}</td>
+                <td class="text-end">${p.precio.toFixed(2)}</td>
+            </tr>`;
+        });
+    });
+</script>
+}

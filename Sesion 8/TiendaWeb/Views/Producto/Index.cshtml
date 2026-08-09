@@ -1,0 +1,67 @@
+@model IEnumerable<TiendaWeb.Models.ProductoViewModel>
+@{
+    ViewData["Title"] = "Productos";
+    int pagina = ViewBag.Pagina ?? 1;
+    int totalPaginas = ViewBag.TotalPaginas ?? 1;
+}
+
+<partial name="_MensajeExito" />
+
+<h1>@ViewData["Titulo"]</h1>
+
+<div class="d-flex justify-content-between mb-3">
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="buscar" value="@ViewBag.Buscar"
+               class="form-control" placeholder="Buscar por nombre..." />
+        <button class="btn btn-outline-primary" type="submit">Buscar</button>
+    </form>
+    <a class="btn btn-success" asp-action="Registrar">+ Registrar</a>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th class="text-end">Precio (S/)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Nombre</td>
+                <td class="text-end">@p.Precio.ToString("N2")</td>
+                <td>
+                    <a asp-action="Detalle" asp-route-id="@p.Id" class="btn btn-sm btn-info">Ver</a>
+                    <a asp-action="Editar" asp-route-id="@p.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <form asp-action="Eliminar" asp-route-id="@p.Id" method="post"
+                          class="d-inline" onsubmit="return confirm('¿Eliminar este producto?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No se encontraron productos.</div>
+}
+
+@if (string.IsNullOrEmpty(ViewBag.Buscar as string) && totalPaginas > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= totalPaginas; i++)
+            {
+                <li class="page-item @(i == pagina ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pagina="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

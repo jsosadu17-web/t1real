@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "TiendaWeb.GrpcServicio";
+
+package producto;
+
+// El servicio: define QUÉ operaciones se pueden llamar
+service ProductoGrpc {
+  rpc Listar (VacioRequest) returns (ListaProductosReply);
+  rpc ObtenerPorId (ProductoIdRequest) returns (ProductoReply);
+}
+
+// Los mensajes: definen la ESTRUCTURA de los datos que viajan
+message VacioRequest { }
+
+message ProductoIdRequest {
+  int32 id = 1;
+}
+
+message ProductoReply {
+  int32 id = 1;
+  string nombre = 2;
+  double precio = 3;
+}
+
+message ListaProductosReply {
+  repeated ProductoReply productos = 1;   // 'repeated' = lista
+}

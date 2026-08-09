@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\CIBERTEC\\07\\DESARROLLO DE SERVICIOS WEB I\\Sesion 6\\TiendaWeb\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.TiendaWeb.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.TiendaWeb.props",
+      "PackagePath": "build\\TiendaWeb.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.TiendaWeb.props",
+      "PackagePath": "buildMultiTargeting\\TiendaWeb.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.TiendaWeb.props",
+      "PackagePath": "buildTransitive\\TiendaWeb.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
